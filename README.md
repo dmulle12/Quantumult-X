@@ -13,6 +13,7 @@ A reviewable Quantumult X profile with **project-authored, first-party remote ro
 - [`rulesets/proxy-services.list`](./rulesets/proxy-services.list): Curated proxy routes for selected developer, AI, and global content services.
 - [`rulesets/direct-cn.list`](./rulesets/direct-cn.list): Curated direct routes for selected mainland China services, followed by the China GeoIP fallback.
 - [`rulesets/privacy-reject.optional.list`](./rulesets/privacy-reject.optional.list): Optional ad/analytics blocks; intentionally not active in the default profile.
+- [`rulesets/facebook-reject.optional.list`](./rulesets/facebook-reject.optional.list): Optional peripheral Facebook ad/tracker blocks (Audience Network and web trackers only; cannot remove sponsored posts from the Facebook app feed); intentionally not active in the default profile.
 - [`docs/RULES.md`](./docs/RULES.md): Rule scope, source evidence, precedence, maintenance, and limitations.
 - [`docs/REWRITES.md`](./docs/REWRITES.md): Rewrite/MitM safety notes and the limits of the supplied examples.
 - [`snippets/rewrite-examples.snippet`](./snippets/rewrite-examples.snippet): Inactive syntax examples using the reserved `example.invalid` domain only.
