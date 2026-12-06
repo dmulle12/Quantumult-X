@@ -1,6 +1,15 @@
 # Optional, intentionally NOT included in the generated default profile.
 # Blocking these services can suppress ads/analytics but may break site features or attribution.
+# The Facebook entries block only peripheral ad/tracker domains (Audience
+# Network ads in third-party apps, web pixels). They cannot remove sponsored
+# posts from the Facebook app feed: feed ads come from the same first-party
+# graph.facebook.com API as regular content, and the app's certificate
+# pinning blocks MitM rewriting.
 host-suffix, adnxs.com, reject
+host-suffix, ads.facebook.com, reject
+host-suffix, an.facebook.com, reject
+host-suffix, badge.facebook.com, reject
+host-suffix, connect.facebook.net, reject
 host-suffix, criteo.com, reject
 host-suffix, criteo.net, reject
 host-suffix, doubleclick.net, reject
@@ -8,5 +17,6 @@ host-suffix, googleadservices.com, reject
 host-suffix, googlesyndication.com, reject
 host-suffix, hotjar.com, reject
 host-suffix, outbrain.com, reject
+host-suffix, pixel.facebook.com, reject
 host-suffix, scorecardresearch.com, reject
 host-suffix, taboola.com, reject
