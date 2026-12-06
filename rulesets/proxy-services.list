@@ -28,3 +28,4 @@ host-suffix, reddit.com, proxy
 host-suffix, wikipedia.org, proxy
 host-suffix, youtube.com, proxy
 host-suffix, ytimg.com, proxy
+host-keyword, google, proxy
