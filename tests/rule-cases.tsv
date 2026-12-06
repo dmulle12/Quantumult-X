@@ -4,6 +4,9 @@ raw.githubusercontent.com	other	proxy:githubusercontent.com
 api.openai.com	other	proxy:openai.com
 muse.ai	other	proxy:muse.ai
 app.muse.ai	other	proxy:muse.ai
+meta.ai	other	proxy:meta.ai
+www.meta.ai	other	proxy:meta.ai
+ai.meta.com	other	proxy:ai.meta.com
 subdomain.docker.io	other	proxy:docker.io
 lanecc.edu	other	proxy:lanecc.edu
 my.lanecc.edu	other	proxy:lanecc.edu

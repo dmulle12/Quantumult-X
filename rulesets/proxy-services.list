@@ -18,6 +18,8 @@ host-suffix, openai.com, proxy
 host-suffix, oaistatic.com, proxy
 host-suffix, oaiusercontent.com, proxy
 host-suffix, muse.ai, proxy
+host-suffix, meta.ai, proxy
+host-suffix, ai.meta.com, proxy
 host-suffix, npmjs.com, proxy
 host-suffix, npmjs.org, proxy
 host-suffix, pypi.org, proxy
