@@ -47,7 +47,7 @@ python3 tools/validate_config.py
 python3 tools/test_rules.py
 ```
 
-The builder generates the `[filter_remote]` resource block; do not edit it by hand. Resources are loaded in this order: explicit LAN CIDRs, the `cn-media.list` Douyin endpoints, school and sign-in rules, selected generic proxy services, then selected direct-China rules with `geoip, cn, direct` last. The earlier local `geoip, lan, direct` rule and `excluded_routes` remain in place as immediate LAN protections; `final, proxy` handles unmatched traffic.
+The builder generates the `[filter_remote]` resource block; do not edit it by hand. Resources are loaded in this order: explicit LAN CIDRs, the `cn-media.list` Douyin endpoints, school and sign-in rules, selected generic proxy services, then selected direct-China rules with `geoip, cn, direct` last. The same LAN CIDRs are mirrored in `[filter_local]` and `excluded_routes` remains in place as immediate LAN protections; `final, proxy` handles unmatched traffic.
 
 ## Scope and limitations
 

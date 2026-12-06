@@ -1,5 +1,5 @@
 # Explicit LAN and local-only address ranges; all routes use direct.
-# The profile also keeps geoip, lan, direct locally and retains excluded_routes.
+# The profile mirrors these ranges in [filter_local] and retains excluded_routes.
 ip-cidr, 10.0.0.0/8, direct
 ip-cidr, 172.16.0.0/12, direct
 ip-cidr, 192.168.0.0/16, direct

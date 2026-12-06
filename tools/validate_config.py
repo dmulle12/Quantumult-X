@@ -121,8 +121,22 @@ if sections.get("server_local"):
 if sections.get("task_local"):
     errors.append("[task_local] must not contain a scheduled task in the template")
 local = sections.get("filter_local", [])
-if local != ["geoip, lan, direct", "final, proxy"]:
-    errors.append("[filter_local] must contain only the LAN override and final proxy fallback, in that order")
+expected_local = [
+    "ip-cidr, 10.0.0.0/8, direct",
+    "ip-cidr, 172.16.0.0/12, direct",
+    "ip-cidr, 192.168.0.0/16, direct",
+    "ip-cidr, 100.64.0.0/10, direct",
+    "ip-cidr, 169.254.0.0/16, direct",
+    "ip-cidr, 127.0.0.0/8, direct",
+    "ip6-cidr, fc00::/7, direct",
+    "ip6-cidr, fe80::/10, direct",
+    "ip6-cidr, ::1/128, direct",
+    "final, proxy",
+]
+if local != expected_local:
+    errors.append("[filter_local] must contain only the explicit LAN CIDR ranges (mirroring lan.list) and the final proxy fallback, in that order")
+if any(line.lower().startswith("geoip, lan") for line in local):
+    errors.append("Quantumult X GeoIP uses country codes and has no 'lan' code; LAN must be matched with explicit CIDR rules")
 if any(line.lower() == "geoip, cn, direct" for line in local):
     errors.append("China GeoIP direct fallback must remain remote so it does not shadow remote host rules")
 if re.search(r"(?i)(passphrase\s*=\s*\S|p12\s*=\s*\S|https?://[^\s,]+(?:token|secret|password)=)", text):

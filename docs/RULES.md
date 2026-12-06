@@ -14,7 +14,7 @@ The importable profile references five rule sources from this public repository 
 
 Quantumult X's `force-policy` parameter makes each remote resource use its configured policy. The profile defines no custom policy groups in `[policy]`; every rule resolves to a built-in policy. The optional [`privacy-reject.optional.list`](../rulesets/privacy-reject.optional.list) is not loaded and has no effect unless you deliberately configure it. Its Facebook entries cover only peripheral ad/tracker domains (Audience Network, web pixels); sponsored posts in the Facebook app feed are delivered from the same first-party `graph.facebook.com` API as regular content and cannot be filtered by domain rules without breaking the app.
 
-`lan.list` explicitly covers RFC 1918 IPv4, carrier-grade NAT (`100.64.0.0/10`), IPv4 link-local and loopback, IPv6 unique-local (`fc00::/7`), IPv6 link-local (`fe80::/10`), and IPv6 loopback. The profile's earlier local `geoip, lan, direct` rule and existing `excluded_routes` are intentionally preserved, so basic LAN routing does not depend on the remote list being fetched.
+`lan.list` explicitly covers RFC 1918 IPv4, carrier-grade NAT (`100.64.0.0/10`), IPv4 link-local and loopback, IPv6 unique-local (`fc00::/7`), IPv6 link-local (`fe80::/10`), and IPv6 loopback. The same ranges are mirrored in `[filter_local]` and `excluded_routes` is preserved, so basic LAN routing does not depend on the remote list being fetched. (An earlier version used a local `geoip, lan, direct` rule; Quantumult X's GeoIP lookup uses country codes and has no `lan` code, so that rule could never match and was replaced with the explicit CIDRs.)
 
 ## CN media (Douyin) domain scope
 
@@ -51,7 +51,7 @@ The school set routes the user's school traffic via the generic `proxy` policy, 
 
 The active profile is arranged as follows:
 
-1. `[filter_local]`: `geoip, lan, direct` for local-network traffic.
+1. `[filter_local]`: the explicit LAN CIDR ranges mirrored from `lan.list` for local-network traffic.
 2. First `[filter_remote]` resource: explicit IPv4/IPv6 LAN CIDRs use `direct` as a remote, auditable complement to the local rule.
 3. Next remote resource: the five Douyin suffixes in `cn-media.list` use `proxy`.
 4. Next remote resource: school, sign-in, Duo, and Okta suffixes use `proxy`.
