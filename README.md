@@ -9,6 +9,7 @@ A reviewable Quantumult X profile with **project-authored, first-party remote ro
 - [`Quantumult-X.conf`](./Quantumult-X.conf): Importable profile; references the project-owned remote rule sets in `[filter_remote]` and defines the configurable `BackCN` selector.
 - [`rulesets/lan.list`](./rulesets/lan.list): Explicit IPv4/IPv6 local-network ranges routed directly; the profile also retains its local LAN override and excluded routes.
 - [`rulesets/back-cn-media.list`](./rulesets/back-cn-media.list): Narrow official web endpoints for selected video, livestream, and music services.
+- [`rulesets/school.list`](./rulesets/school.list): School portals (JJC, Lane CC), school email and account sign-in (Google, Microsoft, Mimecast), Duo Security two-factor, and Okta single sign-on, all routed via proxy.
 - [`rulesets/proxy-services.list`](./rulesets/proxy-services.list): Curated proxy routes for selected developer, AI, and global content services.
 - [`rulesets/direct-cn.list`](./rulesets/direct-cn.list): Curated direct routes for selected mainland China services, followed by the China GeoIP fallback.
 - [`rulesets/privacy-reject.optional.list`](./rulesets/privacy-reject.optional.list): Optional ad/analytics blocks; intentionally not active in the default profile.
@@ -46,7 +47,7 @@ python3 tools/validate_config.py
 python3 tools/test_rules.py
 ```
 
-The builder generates the `[filter_remote]` resource block; do not edit it by hand. Resources are loaded in this order: explicit LAN CIDRs, selected `BackCN` media endpoints, selected generic proxy services, then selected direct-China rules with `geoip, cn, direct` last. The earlier local `geoip, lan, direct` rule and `excluded_routes` remain in place as immediate LAN protections; `final, proxy` handles unmatched traffic.
+The builder generates the `[filter_remote]` resource block; do not edit it by hand. Resources are loaded in this order: explicit LAN CIDRs, selected `BackCN` media endpoints, school and sign-in rules, selected generic proxy services, then selected direct-China rules with `geoip, cn, direct` last. The earlier local `geoip, lan, direct` rule and `excluded_routes` remain in place as immediate LAN protections; `final, proxy` handles unmatched traffic.
 
 ## Scope and limitations
 

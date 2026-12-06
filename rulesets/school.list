@@ -1,0 +1,21 @@
+# First-party editorial set: school portals, school email sign-in, and MFA/SSO.
+# All entries use the generic proxy policy so school logins exit consistently
+# while the user is in Malaysia. Hand-curated host suffixes only.
+#
+# Schools (portals, LMS and student email live under these suffixes)
+host-suffix, jjc.edu, proxy
+host-suffix, lanecc.edu, proxy
+# School email and account sign-in (Google Workspace and Microsoft accounts)
+host-suffix, accounts.google.com, proxy
+host-suffix, mail.google.com, proxy
+host-suffix, microsoftonline.com, proxy
+host-suffix, office.com, proxy
+host-suffix, office365.com, proxy
+host-suffix, mimecast.com, proxy
+# Duo Security two-factor prompts and APIs (api-*.duosecurity.com, *.login.duosecurity.com)
+host-suffix, duosecurity.com, proxy
+# Okta single sign-on (<org>.okta.com) and its sign-in widget assets
+host-suffix, okta.com, proxy
+host-suffix, oktapreview.com, proxy
+host-suffix, okta-emea.com, proxy
+host-suffix, oktacdn.com, proxy

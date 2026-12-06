@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ACTIVE_SETS = (
     ("lan.list", "direct"),
     ("back-cn-media.list", "backcn"),
+    ("school.list", "proxy"),
     ("proxy-services.list", "proxy"),
     ("direct-cn.list", "direct"),
 )

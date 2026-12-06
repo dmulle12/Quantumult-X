@@ -72,6 +72,11 @@ expected_remote = [
         "BackCN",
     ),
     (
+        "https://raw.githubusercontent.com/dmulle12/Quantumult-X/main/rulesets/school.list",
+        "Project-School",
+        "proxy",
+    ),
+    (
         "https://raw.githubusercontent.com/dmulle12/Quantumult-X/main/rulesets/proxy-services.list",
         "Project-Proxy",
         "proxy",

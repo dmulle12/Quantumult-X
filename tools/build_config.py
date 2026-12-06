@@ -16,6 +16,7 @@ UPDATE_INTERVAL = 172800
 RULESETS = (
     ("lan.list", "Project-LAN", "direct"),
     ("back-cn-media.list", "Project-BackCN", "BackCN"),
+    ("school.list", "Project-School", "proxy"),
     ("proxy-services.list", "Project-Proxy", "proxy"),
     ("direct-cn.list", "Project-Direct-CN", "direct"),
 )

@@ -2,12 +2,13 @@
 
 ## What is active
 
-The importable profile references four rule sources from this public repository in `[filter_remote]`. They are authored and maintained here; no third-party filter feed is loaded.
+The importable profile references five rule sources from this public repository in `[filter_remote]`. They are authored and maintained here; no third-party filter feed is loaded.
 
 | Source | Forced policy | Scope |
 |---|---|---|
 | [`lan.list`](../rulesets/lan.list) | `direct` | Explicit IPv4 private, shared, link-local, and loopback ranges plus IPv6 unique-local, link-local, and loopback ranges. |
 | [`back-cn-media.list`](../rulesets/back-cn-media.list) | `BackCN` | Selected official video, livestream, and music web endpoints plus explicitly requested media/app host suffixes; not all China domains or complete app/CDN allowlists. |
+| [`school.list`](../rulesets/school.list) | `proxy` | School portals (JJC, Lane CC), school email and account sign-in (Google, Microsoft, Mimecast), Duo Security two-factor, and Okta single sign-on domains. |
 | [`proxy-services.list`](../rulesets/proxy-services.list) | `proxy` | Selected developer, AI, and global content-service domains. |
 | [`direct-cn.list`](../rulesets/direct-cn.list) | `direct` | Existing selected mainland China service domains, followed by the China GeoIP fallback. |
 
@@ -34,6 +35,23 @@ The active BackCN rules include first-party official service website hosts verif
 
 Each entry matches its named host and subdomains, but does not match the registrable parent domain unless that parent is listed. The four additional suffixes are included at the user's direction and are not a claim of complete app/API/CDN coverage; other traffic may use additional domains. Add further endpoints only when supported by reliable service-domain evidence and, ideally, confirmed in Quantumult X's activity log.
 
+## School, sign-in, Duo, and Okta domain scope
+
+The school set routes the user's school traffic via the generic `proxy` policy, ahead of the broader `proxy-services.list`, so the specific sign-in suffixes below win over the generic `google.com` suffix:
+
+| Rule suffix | Scope |
+|---|---|
+| `jjc.edu` | Joliet Junior College portal and services |
+| `lanecc.edu` | Lane Community College portal (myLane) and student Google email (`@my.lanecc.edu`) |
+| `accounts.google.com`, `mail.google.com` | Google account sign-in and school Gmail |
+| `microsoftonline.com`, `office.com`, `office365.com` | Microsoft account sign-in and school Office services |
+| `mimecast.com` | School email security gateway |
+| `duosecurity.com` | Duo two-factor prompts and APIs, e.g. `api-*.duosecurity.com` and `*.login.duosecurity.com` |
+| `okta.com`, `oktapreview.com`, `okta-emea.com` | Okta single sign-on orgs, e.g. `<org>.okta.com` (Okta's official required-domain list) |
+| `oktacdn.com` | Okta sign-in widget assets |
+
+`duo.com` is intentionally not listed: Duo's end-user prompts, SSO, and APIs are hosted on `duosecurity.com`, not on the `duo.com` marketing/docs site. Okta orgs on a custom sign-in domain (not an `*.okta.com` host) are not covered; add the exact custom host only if a school's login page is observed using one in Quantumult X's activity log.
+
 ## Match order and priority
 
 The active profile is arranged as follows:
@@ -41,9 +59,10 @@ The active profile is arranged as follows:
 1. `[filter_local]`: `geoip, lan, direct` for local-network traffic.
 2. First `[filter_remote]` resource: explicit IPv4/IPv6 LAN CIDRs use `direct` as a remote, auditable complement to the local rule.
 3. Next remote resource: the selected official media web endpoints use `BackCN`.
-4. Next remote resource: selected generic proxy-service suffixes use `proxy`.
-5. Last remote resource: existing explicit China service suffixes use `direct`, then its final `geoip, cn, direct` rule handles remaining connections whose resolved IP is in China.
-6. `final, proxy` handles traffic that matched none of the above.
+4. Next remote resource: school, sign-in, Duo, and Okta suffixes use `proxy`.
+5. Next remote resource: selected generic proxy-service suffixes use `proxy`.
+6. Last remote resource: existing explicit China service suffixes use `direct`, then its final `geoip, cn, direct` rule handles remaining connections whose resolved IP is in China.
+7. `final, proxy` handles traffic that matched none of the above.
 
 Keep BackCN before the direct-China resource: the latter intentionally contains broad service suffixes such as `bilibili.com`, `douyin.com`, and `qq.com`. Thus `live.douyin.com`, `v.qq.com`, or `y.qq.com` can use the more specific BackCN route first, while other matching China-service subdomains remain on the existing direct policy. The GeoIP rule stays at the very end of the remote resources, rather than in `[filter_local]`, so it cannot shadow explicit host rules. The profile's generic proxy and direct rules otherwise remain separate from BackCN.
 
@@ -62,7 +81,7 @@ The optional reject list includes ad and analytics domains that may also be used
 ## Change and test
 
 1. Add or remove a three-column Quantumult X rule in the relevant `.list` file. `lan.list` uses explicit `ip-cidr`/`ip6-cidr` ranges; domain sets use `host-suffix, domain, policy`. Keep `geoip, cn, direct` as the final active rule in `direct-cn.list`.
-2. Keep `lan.list` first, BackCN-specific rules second, selected generic proxy rules third, and direct-China rules with GeoIP fallback last. Avoid broad `host-keyword` matches and speculative domains.
+2. Keep `lan.list` first, BackCN-specific rules second, school rules third, selected generic proxy rules fourth, and direct-China rules with GeoIP fallback last. Avoid broad `host-keyword` matches and speculative domains.
 3. Run `python3 tools/build_config.py` to update the generated remote-resource block in `Quantumult-X.conf`.
 4. Run `python3 tools/build_config.py --check`, `python3 tools/validate_config.py`, and `python3 tools/test_rules.py`.
 5. After publication, update remote resources in Quantumult X and confirm effective policies in its match/activity logs; local tests cannot test the provider's node geography or every app dependency.
