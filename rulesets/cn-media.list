@@ -1,0 +1,7 @@
+# User-specified Douyin host suffixes routed via BackCN.
+# These are not exhaustive app/CDN allowlists; see docs/RULES.md for scope.
+host-suffix, live.douyin.com, BackCN
+host-suffix, amemv.com, BackCN
+host-suffix, snssdk.com, BackCN
+host-suffix, douyinvod.com, BackCN
+host-suffix, douyinpic.com, BackCN

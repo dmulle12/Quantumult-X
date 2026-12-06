@@ -19,8 +19,8 @@ oktapreview.com	other	proxy:oktapreview.com
 okta-emea.com	other	proxy:okta-emea.com
 oktacdn.com	other	proxy:oktacdn.com
 okta.com.attacker.invalid	other	final:proxy
-www.bilibili.com	cn	backcn:www.bilibili.com
-live.bilibili.com	cn	backcn:live.bilibili.com
+www.bilibili.com	cn	direct:bilibili.com
+live.bilibili.com	cn	direct:bilibili.com
 bilibili.com	cn	direct:bilibili.com
 live.douyin.com	cn	backcn:live.douyin.com
 amemv.com	cn	backcn:amemv.com
@@ -32,10 +32,10 @@ v1.douyinvod.com	cn	backcn:douyinvod.com
 douyinpic.com	cn	backcn:douyinpic.com
 p1.douyinpic.com	cn	backcn:douyinpic.com
 www.douyin.com	cn	direct:douyin.com
-v.qq.com	cn	backcn:v.qq.com
-y.qq.com	cn	backcn:y.qq.com
+v.qq.com	cn	direct:qq.com
+y.qq.com	cn	direct:qq.com
 pay.qq.com	cn	direct:qq.com
-music.163.com	cn	backcn:music.163.com
+music.163.com	cn	direct:geoip-cn
 api.weibo.cn	cn	direct:weibo.cn
 img.xhscdn.com	cn	direct:xhscdn.com
 finance.example.invalid	cn	direct:geoip-cn

@@ -8,7 +8,7 @@ A reviewable Quantumult X profile with **project-authored, first-party remote ro
 
 - [`Quantumult-X.conf`](./Quantumult-X.conf): Importable profile; references the project-owned remote rule sets in `[filter_remote]` and defines the configurable `BackCN` selector.
 - [`rulesets/lan.list`](./rulesets/lan.list): Explicit IPv4/IPv6 local-network ranges routed directly; the profile also retains its local LAN override and excluded routes.
-- [`rulesets/back-cn-media.list`](./rulesets/back-cn-media.list): Narrow official web endpoints for selected video, livestream, and music services.
+- [`rulesets/cn-media.list`](./rulesets/cn-media.list): The five user-specified Douyin host suffixes routed via `BackCN`.
 - [`rulesets/school.list`](./rulesets/school.list): School portals (JJC, Lane CC), school email and account sign-in (Google, Microsoft, Mimecast), Duo Security two-factor, and Okta single sign-on, all routed via proxy.
 - [`rulesets/proxy-services.list`](./rulesets/proxy-services.list): Curated proxy routes for selected developer, AI, and global content services.
 - [`rulesets/direct-cn.list`](./rulesets/direct-cn.list): Curated direct routes for selected mainland China services, followed by the China GeoIP fallback.
@@ -51,7 +51,7 @@ The builder generates the `[filter_remote]` resource block; do not edit it by ha
 
 ## Scope and limitations
 
-This is an intentionally small, human-reviewable editorial set—not a complete geographic firewall list, GFWList replacement, universal ad blocker, or exhaustive catalog of each service's API/CDN domains. The BackCN rules cover only the official web hostnames listed in [`docs/RULES.md`](./docs/RULES.md); some app media may use other CDN/API hosts and remain on the existing direct or GeoIP route. Add more only after checking reliable service-domain evidence and observed Quantumult X match logs.
+This is an intentionally small, human-reviewable editorial set—not a complete geographic firewall list, GFWList replacement, universal ad blocker, or exhaustive catalog of each service's API/CDN domains. The BackCN rules cover only the five Douyin host suffixes listed in [`docs/RULES.md`](./docs/RULES.md); some app media may use other CDN/API hosts and remain on the existing direct or GeoIP route. Add more only after checking reliable service-domain evidence and observed Quantumult X match logs.
 
 The BackCN list is selective, **not a route for all China domains**. It does not add financial, government, or work services to BackCN. Existing direct service rules and `geoip, cn, direct` remain in effect; existing explicit proxy-service rules remain separate. The GeoIP fallback is based on the resolved IP, not the domain's perceived country, and a local test cannot establish a live service's complete dependency set.
 

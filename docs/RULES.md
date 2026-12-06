@@ -7,7 +7,7 @@ The importable profile references five rule sources from this public repository 
 | Source | Forced policy | Scope |
 |---|---|---|
 | [`lan.list`](../rulesets/lan.list) | `direct` | Explicit IPv4 private, shared, link-local, and loopback ranges plus IPv6 unique-local, link-local, and loopback ranges. |
-| [`back-cn-media.list`](../rulesets/back-cn-media.list) | `BackCN` | Selected official video, livestream, and music web endpoints plus explicitly requested media/app host suffixes; not all China domains or complete app/CDN allowlists. |
+| [`cn-media.list`](../rulesets/cn-media.list) | `BackCN` | The five user-specified Douyin host suffixes listed below; not all China domains or complete app/CDN allowlists. |
 | [`school.list`](../rulesets/school.list) | `proxy` | School portals (JJC, Lane CC), school email and account sign-in (Google, Microsoft, Mimecast), Duo Security two-factor, and Okta single sign-on domains. |
 | [`proxy-services.list`](../rulesets/proxy-services.list) | `proxy` | Selected developer, AI, and global content-service domains. |
 | [`direct-cn.list`](../rulesets/direct-cn.list) | `direct` | Existing selected mainland China service domains, followed by the China GeoIP fallback. |
@@ -18,22 +18,17 @@ Quantumult X's `force-policy` parameter makes each remote resource use its confi
 
 ## BackCN domain evidence and scope
 
-The active BackCN rules include first-party official service website hosts verified on the service pages below, plus four additional host suffixes explicitly specified for BackCN routing:
+The active BackCN set (`cn-media.list`) contains exactly five host suffixes, all specified by the user for Douyin routing:
 
-| Rule suffix | Service evidence |
+| Rule suffix | Scope |
 |---|---|
-| `www.bilibili.com` | [Bilibili official video site](https://www.bilibili.com/) |
-| `live.bilibili.com` | [Bilibili official live site](https://live.bilibili.com/) |
-| `live.douyin.com` | [Douyin official live site](https://live.douyin.com/) |
-| `v.qq.com` | [Tencent Video official site](https://v.qq.com/) |
-| `music.163.com` | [NetEase Cloud Music official site](https://music.163.com/) |
-| `y.qq.com` | [QQ Music official site](https://y.qq.com/) |
-| `amemv.com` | User-specified BackCN addition |
-| `snssdk.com` | User-specified BackCN addition |
-| `douyinvod.com` | User-specified BackCN addition |
-| `douyinpic.com` | User-specified BackCN addition |
+| `live.douyin.com` | Douyin official live site |
+| `amemv.com` | User-specified Douyin suffix |
+| `snssdk.com` | User-specified Douyin suffix |
+| `douyinvod.com` | User-specified Douyin suffix |
+| `douyinpic.com` | User-specified Douyin suffix |
 
-Each entry matches its named host and subdomains, but does not match the registrable parent domain unless that parent is listed. The four additional suffixes are included at the user's direction and are not a claim of complete app/API/CDN coverage; other traffic may use additional domains. Add further endpoints only when supported by reliable service-domain evidence and, ideally, confirmed in Quantumult X's activity log.
+Each entry matches its named host and subdomains, but does not match the registrable parent domain unless that parent is listed. These suffixes are not a claim of complete app/API/CDN coverage; other traffic may use additional domains. Former BackCN entries (`bilibili.com` web hosts, `v.qq.com`, `y.qq.com`, `music.163.com`) were removed at the user's direction: Bilibili and Tencent hosts now follow the explicit `direct` suffixes in `direct-cn.list`, and `music.163.com` falls back to the China GeoIP direct rule. Add further endpoints only when supported by reliable service-domain evidence and, ideally, confirmed in Quantumult X's activity log.
 
 ## School, sign-in, Duo, and Okta domain scope
 
@@ -58,13 +53,13 @@ The active profile is arranged as follows:
 
 1. `[filter_local]`: `geoip, lan, direct` for local-network traffic.
 2. First `[filter_remote]` resource: explicit IPv4/IPv6 LAN CIDRs use `direct` as a remote, auditable complement to the local rule.
-3. Next remote resource: the selected official media web endpoints use `BackCN`.
+3. Next remote resource: the five Douyin suffixes in `cn-media.list` use `BackCN`.
 4. Next remote resource: school, sign-in, Duo, and Okta suffixes use `proxy`.
 5. Next remote resource: selected generic proxy-service suffixes use `proxy`.
 6. Last remote resource: existing explicit China service suffixes use `direct`, then its final `geoip, cn, direct` rule handles remaining connections whose resolved IP is in China.
 7. `final, proxy` handles traffic that matched none of the above.
 
-Keep BackCN before the direct-China resource: the latter intentionally contains broad service suffixes such as `bilibili.com`, `douyin.com`, and `qq.com`. Thus `live.douyin.com`, `v.qq.com`, or `y.qq.com` can use the more specific BackCN route first, while other matching China-service subdomains remain on the existing direct policy. The GeoIP rule stays at the very end of the remote resources, rather than in `[filter_local]`, so it cannot shadow explicit host rules. The profile's generic proxy and direct rules otherwise remain separate from BackCN.
+Keep BackCN before the direct-China resource: the latter intentionally contains broad service suffixes such as `bilibili.com`, `douyin.com`, and `qq.com`. Thus `live.douyin.com` can use the more specific BackCN route first, while other matching China-service subdomains remain on the existing direct policy. The GeoIP rule stays at the very end of the remote resources, rather than in `[filter_local]`, so it cannot shadow explicit host rules. The profile's generic proxy and direct rules otherwise remain separate from BackCN.
 
 Financial, government, and work services are not added to the BackCN list. They continue to use existing explicit rules where present; connections to China-resolved IPs otherwise reach the GeoIP-direct fallback. Existing work or global services explicitly covered by `proxy-services.list` remain on the generic `proxy` policy. This is not a promise that every service is fully covered: review actual match logs for your apps and decide whether a separate explicit rule is needed.
 
