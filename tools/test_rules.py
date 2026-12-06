@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ACTIVE_SETS = (
     ("lan.list", "direct"),
-    ("cn-media.list", "backcn"),
+    ("cn-media.list", "proxy"),
     ("school.list", "proxy"),
     ("proxy-services.list", "proxy"),
     ("direct-cn.list", "direct"),

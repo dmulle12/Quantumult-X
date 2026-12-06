@@ -1,7 +1,7 @@
-# User-specified Douyin host suffixes routed via BackCN.
+# User-specified Douyin host suffixes routed via the Proxy policy.
 # These are not exhaustive app/CDN allowlists; see docs/RULES.md for scope.
-host-suffix, live.douyin.com, BackCN
-host-suffix, amemv.com, BackCN
-host-suffix, snssdk.com, BackCN
-host-suffix, douyinvod.com, BackCN
-host-suffix, douyinpic.com, BackCN
+host-suffix, live.douyin.com, Proxy
+host-suffix, amemv.com, Proxy
+host-suffix, snssdk.com, Proxy
+host-suffix, douyinvod.com, Proxy
+host-suffix, douyinpic.com, Proxy

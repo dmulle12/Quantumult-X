@@ -8,7 +8,7 @@ A reviewable Quantumult X profile with **project-authored, first-party remote ro
 
 - [`Quantumult-X.conf`](./Quantumult-X.conf): Importable profile; references the project-owned remote rule sets in `[filter_remote]` and defines the configurable `BackCN` selector.
 - [`rulesets/lan.list`](./rulesets/lan.list): Explicit IPv4/IPv6 local-network ranges routed directly; the profile also retains its local LAN override and excluded routes.
-- [`rulesets/cn-media.list`](./rulesets/cn-media.list): The five user-specified Douyin host suffixes routed via `BackCN`.
+- [`rulesets/cn-media.list`](./rulesets/cn-media.list): The five user-specified Douyin host suffixes routed via the `Proxy` policy.
 - [`rulesets/school.list`](./rulesets/school.list): School portals (JJC, Lane CC), school email and account sign-in (Google, Microsoft, Mimecast), Duo Security two-factor, and Okta single sign-on, all routed via proxy.
 - [`rulesets/proxy-services.list`](./rulesets/proxy-services.list): Curated proxy routes for selected developer, AI, and global content services.
 - [`rulesets/direct-cn.list`](./rulesets/direct-cn.list): Curated direct routes for selected mainland China services, followed by the China GeoIP fallback.
@@ -25,7 +25,7 @@ A reviewable Quantumult X profile with **project-authored, first-party remote ro
 2. Make sure Quantumult X can access `raw.githubusercontent.com` so it can download and periodically update the rules. If that host is unavailable on your network, the remote rules may not refresh.
 3. Add a subscription from a proxy provider **you trust** in the app. No subscription URL or proxy nodes are supplied here.
 4. The profile's `[policy]` section defines `static = BackCN, direct, proxy`. It safely selects `direct` by default. To use return-to-China routing, add your own mainland-capable node's exact policy tag to that candidate list and select it in Quantumult X. The generic `proxy` candidate is not guaranteed to exit in mainland China.
-5. The profile uses built-in `proxy`, `direct`, and `reject` policies. Selected media website endpoints use `BackCN`; existing explicit China routes and the China GeoIP fallback remain `direct`; unmatched traffic uses `proxy`.
+5. The profile uses built-in `proxy`, `direct`, and `reject` policies. The five Douyin endpoints in `cn-media.list` use `proxy`; existing explicit China routes and the China GeoIP fallback remain `direct`; unmatched traffic uses `proxy`.
 6. Keep MITM off unless you have reviewed a specific rewrite and understand the certificate's scope.
 
 ## Selected network, DNS, and helper resources
@@ -47,13 +47,13 @@ python3 tools/validate_config.py
 python3 tools/test_rules.py
 ```
 
-The builder generates the `[filter_remote]` resource block; do not edit it by hand. Resources are loaded in this order: explicit LAN CIDRs, selected `BackCN` media endpoints, school and sign-in rules, selected generic proxy services, then selected direct-China rules with `geoip, cn, direct` last. The earlier local `geoip, lan, direct` rule and `excluded_routes` remain in place as immediate LAN protections; `final, proxy` handles unmatched traffic.
+The builder generates the `[filter_remote]` resource block; do not edit it by hand. Resources are loaded in this order: explicit LAN CIDRs, the `cn-media.list` Douyin endpoints, school and sign-in rules, selected generic proxy services, then selected direct-China rules with `geoip, cn, direct` last. The earlier local `geoip, lan, direct` rule and `excluded_routes` remain in place as immediate LAN protections; `final, proxy` handles unmatched traffic.
 
 ## Scope and limitations
 
-This is an intentionally small, human-reviewable editorial set—not a complete geographic firewall list, GFWList replacement, universal ad blocker, or exhaustive catalog of each service's API/CDN domains. The BackCN rules cover only the five Douyin host suffixes listed in [`docs/RULES.md`](./docs/RULES.md); some app media may use other CDN/API hosts and remain on the existing direct or GeoIP route. Add more only after checking reliable service-domain evidence and observed Quantumult X match logs.
+This is an intentionally small, human-reviewable editorial set—not a complete geographic firewall list, GFWList replacement, universal ad blocker, or exhaustive catalog of each service's API/CDN domains. The cn-media rules cover only the five Douyin host suffixes listed in [`docs/RULES.md`](./docs/RULES.md); some app media may use other CDN/API hosts and remain on the existing direct or GeoIP route. Add more only after checking reliable service-domain evidence and observed Quantumult X match logs.
 
-The BackCN list is selective, **not a route for all China domains**. It does not add financial, government, or work services to BackCN. Existing direct service rules and `geoip, cn, direct` remain in effect; existing explicit proxy-service rules remain separate. The GeoIP fallback is based on the resolved IP, not the domain's perceived country, and a local test cannot establish a live service's complete dependency set.
+The cn-media list is selective, **not a route for all China domains**. It does not add financial, government, or work services to it. Existing direct service rules and `geoip, cn, direct` remain in effect; existing explicit proxy-service rules remain separate. The GeoIP fallback is based on the resolved IP, not the domain's perceived country, and a local test cannot establish a live service's complete dependency set.
 
 No mainland nodes or user-specific subscription URLs were supplied. Until you add a mainland-capable candidate to `BackCN`, it remains safely set to `direct`; selecting the generic `proxy` candidate alone does not guarantee return-to-China routing.
 

@@ -68,8 +68,8 @@ expected_remote = [
     ),
     (
         "https://raw.githubusercontent.com/dmulle12/Quantumult-X/main/rulesets/cn-media.list",
-        "Project-BackCN",
-        "BackCN",
+        "Project-CN-Media",
+        "proxy",
     ),
     (
         "https://raw.githubusercontent.com/dmulle12/Quantumult-X/main/rulesets/school.list",
