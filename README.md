@@ -1,12 +1,12 @@
 # Quantumult-X
 
-A reviewable Quantumult X profile with **project-authored, first-party remote routing rules**, a configurable `BackCN` policy group, a deterministic configuration builder, an optional privacy blocklist, and safe rewrite examples. Active routing rules are served from this public repository rather than copied into the profile or fetched from a third-party rules provider.
+A reviewable Quantumult X profile with **project-authored, first-party remote routing rules**, a deterministic configuration builder, an optional privacy blocklist, and safe rewrite examples. Active routing rules are served from this public repository rather than copied into the profile or fetched from a third-party rules provider.
 
-> **Security defaults:** Back up your current profile before importing. No proxy subscription, credentials, MITM private key, or certificate is included. The profile's `BackCN` selector defaults to `direct`; actual return-to-China proxy routing requires you to add and select your own mainland-capable node tag.
+> **Security defaults:** Back up your current profile before importing. No proxy subscription, credentials, MITM private key, or certificate is included. No custom policy group is defined; every rule uses one of Quantumult X's built-in `proxy`, `direct`, or `reject` policies.
 
 ## Repository layout
 
-- [`Quantumult-X.conf`](./Quantumult-X.conf): Importable profile; references the project-owned remote rule sets in `[filter_remote]` and defines the configurable `BackCN` selector.
+- [`Quantumult-X.conf`](./Quantumult-X.conf): Importable profile; references the project-owned remote rule sets in `[filter_remote]`.
 - [`rulesets/lan.list`](./rulesets/lan.list): Explicit IPv4/IPv6 local-network ranges routed directly; the profile also retains its local LAN override and excluded routes.
 - [`rulesets/cn-media.list`](./rulesets/cn-media.list): The five user-specified Douyin host suffixes routed via the `Proxy` policy.
 - [`rulesets/school.list`](./rulesets/school.list): School portals (JJC, Lane CC), school email and account sign-in (Google, Microsoft, Mimecast), Duo Security two-factor, and Okta single sign-on, all routed via proxy.
@@ -24,7 +24,7 @@ A reviewable Quantumult X profile with **project-authored, first-party remote ro
 1. Back up your current profile in Quantumult X and import `Quantumult-X.conf`.
 2. Make sure Quantumult X can access `raw.githubusercontent.com` so it can download and periodically update the rules. If that host is unavailable on your network, the remote rules may not refresh.
 3. Add a subscription from a proxy provider **you trust** in the app. No subscription URL or proxy nodes are supplied here.
-4. The profile's `[policy]` section defines `static = BackCN, direct, proxy`. It safely selects `direct` by default. To use return-to-China routing, add your own mainland-capable node's exact policy tag to that candidate list and select it in Quantumult X. The generic `proxy` candidate is not guaranteed to exit in mainland China.
+4. The profile defines no custom policy groups in `[policy]`; there is nothing to select or configure there.
 5. The profile uses built-in `proxy`, `direct`, and `reject` policies. The five Douyin endpoints in `cn-media.list` use `proxy`; existing explicit China routes and the China GeoIP fallback remain `direct`; unmatched traffic uses `proxy`.
 6. Keep MITM off unless you have reviewed a specific rewrite and understand the certificate's scope.
 
@@ -55,6 +55,6 @@ This is an intentionally small, human-reviewable editorial set—not a complete 
 
 The cn-media list is selective, **not a route for all China domains**. It does not add financial, government, or work services to it. Existing direct service rules and `geoip, cn, direct` remain in effect; existing explicit proxy-service rules remain separate. The GeoIP fallback is based on the resolved IP, not the domain's perceived country, and a local test cannot establish a live service's complete dependency set.
 
-No mainland nodes or user-specific subscription URLs were supplied. Until you add a mainland-capable candidate to `BackCN`, it remains safely set to `direct`; selecting the generic `proxy` candidate alone does not guarantee return-to-China routing.
+No mainland nodes or user-specific subscription URLs were supplied, and no return-to-China policy group is defined.
 
 The supported filter-resource syntax follows the official [Quantumult X sample configuration](https://github.com/crossutility/Quantumult-X/blob/master/sample.conf). The active lists are maintained in this repository and are not synchronized with third-party rules projects.

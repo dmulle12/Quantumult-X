@@ -12,13 +12,13 @@ The importable profile references five rule sources from this public repository 
 | [`proxy-services.list`](../rulesets/proxy-services.list) | `proxy` | Selected developer, AI, and global content-service domains. |
 | [`direct-cn.list`](../rulesets/direct-cn.list) | `direct` | Existing selected mainland China service domains, followed by the China GeoIP fallback. |
 
-Quantumult X's `force-policy` parameter makes each remote resource use its configured policy. The `[policy]` section defines `static = BackCN, direct, proxy`, with `direct` as its safe initial choice. The optional [`privacy-reject.optional.list`](../rulesets/privacy-reject.optional.list) is not loaded and has no effect unless you deliberately configure it.
+Quantumult X's `force-policy` parameter makes each remote resource use its configured policy. The profile defines no custom policy groups in `[policy]`; every rule resolves to a built-in policy. The optional [`privacy-reject.optional.list`](../rulesets/privacy-reject.optional.list) is not loaded and has no effect unless you deliberately configure it.
 
 `lan.list` explicitly covers RFC 1918 IPv4, carrier-grade NAT (`100.64.0.0/10`), IPv4 link-local and loopback, IPv6 unique-local (`fc00::/7`), IPv6 link-local (`fe80::/10`), and IPv6 loopback. The profile's earlier local `geoip, lan, direct` rule and existing `excluded_routes` are intentionally preserved, so basic LAN routing does not depend on the remote list being fetched.
 
 ## CN media (Douyin) domain scope
 
-The active cn-media set contains exactly five host suffixes, all specified by the user for Douyin routing via the `Proxy` policy. No active rule uses the `BackCN` group anymore; the group remains defined in `[policy]` only as a manual selector.
+The active cn-media set contains exactly five host suffixes, all specified by the user for Douyin routing via the `Proxy` policy. The former `BackCN` policy group has been removed from the profile entirely.
 
 | Rule suffix | Scope |
 |---|---|
@@ -65,9 +65,9 @@ Financial, government, and work services are not added to the cn-media list. The
 
 A `host-suffix` entry matches the listed domain and its subdomains, not merely strings that happen to end with the same characters; for example, `github.com.attacker.invalid` is not a match for `github.com`.
 
-## Configuring an actual mainland route
+## No return-to-China policy group
 
-No subscription URL or user-specific mainland node was supplied, so this repository does not invent one. `BackCN` is a usable selector with built-in `direct` and `proxy` candidates, but it defaults to `direct` for safety. To actually return selected media traffic through mainland China, add the exact tag(s) of your own mainland-capable node(s) to the `BackCN` candidate list in `[policy]`, then select one in Quantumult X. The generic `proxy` policy is not guaranteed to exit in mainland China; the repository cannot verify your provider or node geography.
+The profile previously offered a `BackCN` selector for return-to-China routing; it was removed at the user's direction, and the cn-media suffixes now use the built-in `proxy` policy. No subscription URL or user-specific mainland node was ever supplied to this repository. If you want return-to-China routing later, define your own policy group in `[policy]` and point the relevant rules at it yourself.
 
 ## Optional privacy blocks
 

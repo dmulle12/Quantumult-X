@@ -108,8 +108,10 @@ else:
         if enabled != "true":
             errors.append(f"[filter_remote] line {index}: first-party rule resource must be enabled")
 
-if sections.get("policy", []).count("static = BackCN, direct, proxy") != 1:
-    errors.append("[policy] must define 'static = BackCN, direct, proxy' exactly once (safe default: direct)")
+if sections.get("policy"):
+    errors.append("[policy] must stay empty: no custom policy groups are defined (the BackCN group was removed)")
+if "backcn" in text.lower():
+    errors.append("BackCN reference found; the BackCN policy group was removed and must not be reintroduced")
 if sections.get("rewrite_remote"):
     errors.append("[rewrite_remote] must be empty; no external rewrite feeds are allowed by default")
 if sections.get("server_remote"):
