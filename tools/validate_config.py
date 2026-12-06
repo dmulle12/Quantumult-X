@@ -26,7 +26,7 @@ for number, raw in enumerate(text.splitlines(), 1):
     else:
         sections[current].append(line)
 
-required = {"general", "dns", "policy", "server_remote", "filter_remote", "rewrite_remote", "filter_local", "rewrite_local", "mitm"}
+required = {"general", "dns", "policy", "server_remote", "server_local", "filter_remote", "rewrite_remote", "filter_local", "rewrite_local", "task_local", "mitm"}
 missing = sorted(required - sections.keys())
 if missing:
     errors.append("missing sections: " + ", ".join(f"[{name}]" for name in missing))
@@ -116,6 +116,10 @@ if sections.get("rewrite_remote"):
     errors.append("[rewrite_remote] must be empty; no external rewrite feeds are allowed by default")
 if sections.get("server_remote"):
     errors.append("[server_remote] must not contain a provider subscription in the template")
+if sections.get("server_local"):
+    errors.append("[server_local] must not contain a node in the template; Quantumult X requires the section to exist even when empty")
+if sections.get("task_local"):
+    errors.append("[task_local] must not contain a scheduled task in the template")
 local = sections.get("filter_local", [])
 if local != ["geoip, lan, direct", "final, proxy"]:
     errors.append("[filter_local] must contain only the LAN override and final proxy fallback, in that order")
